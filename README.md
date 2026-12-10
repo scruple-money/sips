@@ -11,6 +11,7 @@ This repository is the home for **Scruple Improvement Proposals (SIPs)**—desig
 | Number | Layer | Title | Owner | Type | Status |
 | --- | --- | --- | --- | --- | --- |
 | [SIP-0001](./sip-0001.md) | — | SIP Purpose and Guidelines | Scruple Developers | Process | Active |
+| [SIP-0002](./sip-0002.md) | Applications | Scruple Chaumian eCash Mints (Blind-Signed Off-Chain Notes Over L1 Settlement) | Scruple Developers | Standards Track | Draft |
 | [SIP-0300](./sip-0300.md) | Consensus (hard fork) | Hashrate-Escrowed Sidechains & Blind Merged Mining (Scruple Drivechain) | Scruple Developers | Standards Track | Draft |
 
 ---
