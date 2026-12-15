@@ -14,6 +14,7 @@ This repository is the home for **Scruple Improvement Proposals (SIPs)**—desig
 | [SIP-0002](./sip-0002.md) | Applications | Post-Quantum Federated eCash Mints Over Native Scruple L1 Settlement (`xsl2:`) | Scruple Developers | Standards Track | Draft |
 | [SIP-0118](./sip-0118.md) | Consensus (hard fork) | Native Post-Quantum Eltoo State Channels & BLAKE3 HTLCs (Scruple LN-Symmetry) | Tekkadan (@TekkadanPlays) | Standards Track | Draft |
 | [SIP-0300](./sip-0300.md) | Consensus (hard fork) | Hashrate-Escrowed Sidechains & Blind Merged Mining (Scruple Drivechain) | Scruple Developers | Standards Track | Draft |
+| [SIP-TBD](./sip-payment-uri.md) | Applications | Payment URI Scheme (`scruple:`) | Letdown2491 (@Letdown2491) | Standards Track | Draft |
 
 ---
 
