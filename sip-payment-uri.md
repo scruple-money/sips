@@ -13,9 +13,9 @@ License: MIT
 
 ## 1. Summary and Motivation
 
-A payment URI lets a website, invoice, QR code or chat message say "pay this much to this address" in a form any wallet can open. Scruple already has one in practice: ScruplePay generates `scruple:<address>?amount=<xsl>` for checkout QR codes, and the Android wallet opens `scruple:`, `scruple://`, `scruples:` and `xsl:` links with `amount`, `label` and `message` fields. The desktop wallet and CLI support none of it.
+A payment URI lets a website, invoice, QR code or chat message say "pay this much to this address" in a form any wallet can open. Scruple already has one in practice: ScruplePay generates `scruple:<address>?amount=<xsl>` for checkout QR codes, and the Android wallet opens `scruple:`, `scruple://`, `scruples:` and `xsl:` links with `amount`, `label` and `message` fields. The desktop wallet generates `scruple:<address>?amount=<xsl>` for its Receive QR codes when an amount is set, and reads the same links when they're pasted or scanned. The CLI doesn't support them.
 
-Nothing defines the format, so each app has grown its own rules. They already disagree on which schemes exist, whether legacy hex addresses are allowed, and what happens with duplicate or unknown fields. This SIP writes down one format, close to Bitcoin's BIP21, that matches what ScruplePay emits today and what Android already parses, so wallets, merchants and tools can rely on it.
+Nothing defines the format, so each app has grown its own rules. They already disagree on which schemes exist, whether legacy hex addresses are allowed, and what happens with duplicate or unknown fields. This SIP writes down one format, close to Bitcoin's BIP21, that matches what ScruplePay and the desktop wallet emit today and what Android already parses, so wallets, merchants and tools can rely on it.
 
 This is an application standard. It changes no consensus rule, wire format or node policy.
 
@@ -25,7 +25,7 @@ This is an application standard. It changes no consensus rule, wire format or no
 - One canonical form for a single-recipient payment request that every Scruple wallet can open.
 - Strict, simple parsing rules, so the same URI means the same payment in every wallet.
 - A safe way to add fields later without older wallets misreading them.
-- Compatibility with the URIs ScruplePay and the Android wallet handle today.
+- Compatibility with the URIs ScruplePay, the desktop wallet and the Android wallet handle today.
 
 **Non-Goals**
 - Several recipients in one URI. The CLI can send to many outputs, but a payment request names one payee.
@@ -183,7 +183,18 @@ The format adds nothing on chain, so it has no effect on post-quantum security, 
 
 A Bech32m address always contains the separator `1`, so none of these words can be mistaken for an address. Wallets MAY keep supporting them, but generators MUST NOT emit them as payment requests, and other wallets are not required to understand them. Section 7 asks whether they should move to a separate scheme.
 
-**Desktop wallet and CLI** support no URI today. Section 8 describes the reference implementation.
+Android has two parsers, and they already disagree. For a link with two different amounts, the one for tapped links refuses it, and the one for scanned QR codes uses the last amount.
+
+**Desktop wallet** support arrived in scruple-money/scruple#67 (`gui/src/qr_uri.rs`). Its links are canonical unless the user picks a legacy address on Receive, which then goes into the link. To follow this SIP it would need to:
+
+- stop putting legacy hex addresses in links, and reject them when it reads one;
+- reject repeated keys, as it uses the last `amount` today;
+- reject unknown `req-` keys, parameters without `=`, and links longer than 2,048 characters;
+- ignore a fragment, which makes the amount invalid today.
+
+It ignores `label` and `message`, which this SIP allows because both are optional. It also accepts the schemes `scruples:` and `xsl:`, and isn't registered to open `scruple:` links from other apps.
+
+**CLI** has no URI support today. Section 8 describes the reference implementation.
 
 ## 7. Open Questions for Review
 
@@ -193,7 +204,7 @@ A Bech32m address always contains the separator `1`, so none of these words can 
 
 ## 8. Reference Implementation and Rollout
 
-- **`scruple` repository:** a new `src/uri.rs` module that parses and builds URIs, shared by both binaries, with these test vectors as unit tests. `scruple-gui` adds an amount field to the Receive QR code, accepts pasted and scanned URIs on Send, and registers as the `x-scheme-handler/scruple` handler in its `.desktop` files and as a URL type on macOS. The CLI gains `scruple send --uri <uri>`.
+- **`scruple` repository:** a new `src/uri.rs` module that parses and builds URIs, shared by both binaries, with these test vectors as unit tests. `scruple-gui` already has an amount field on Receive and accepts pasted and scanned URIs on Send, so it would switch to the shared parser and register as the `x-scheme-handler/scruple` handler in its `.desktop` files and as a URL type on macOS. The CLI gains `scruple send --uri <uri>`.
 - **ScruplePay:** no change.
 - **Android:** the parser changes listed in section 6, at the maintainer's discretion.
 
