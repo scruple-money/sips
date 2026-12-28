@@ -17,7 +17,6 @@ This repository is the home for **Scruple Improvement Proposals (SIPs)**—desig
 | [SIP-0300](./sip-0300.md) | Consensus (hard fork) | Hashrate-Escrowed Sidechains & Blind Merged Mining (Scruple Drivechain) | Scruple Developers | Standards Track | Draft |
 | [SIP-0301](./sip-0301.md) | Consensus (soft fork) | Stateless Optimistic UTXO Vaults (Lazy Sidechain Peg for Private Payments) | Scruple Developers | Standards Track | Draft |
 | [SIP-0302](./sip-0302.md) | Consensus (hard fork) | Post-Quantum Stateless Validity Rollup (INTMAX2-Inspired Coupled Payment Layer) | Scruple Developers | Standards Track | Draft |
-| [SIP-0303](./sip-0303.md) | Consensus (hard fork) | Minimal Post-Quantum STARK Vaults (`VaultV3`) & STARK-Verified Shielded Payment Sidechain | Scruple Developers | Standards Track | Draft |
 
 ---
 
