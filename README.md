@@ -15,6 +15,7 @@ This repository is the home for **Scruple Improvement Proposals (SIPs)**—desig
 | [SIP-0003](./sip-0003.md) | Applications | Deterministic One-Way Sub-Seed Derivation (`scruple-subseed-v1`) | Scruple Developers, The Daniel (@dmnyc) | Standards Track | Review |
 | [SIP-0118](./sip-0118.md) | Consensus (hard fork) | Native Post-Quantum Eltoo State Channels & BLAKE3 HTLCs (Scruple LN-Symmetry) | Tekkadan (@TekkadanPlays) | Standards Track | Draft |
 | [SIP-0300](./sip-0300.md) | Consensus (hard fork) | Hashrate-Escrowed Sidechains & Blind Merged Mining (Scruple Drivechain) | Scruple Developers | Standards Track | Draft |
+| [SIP-TBD](./sip-payment-uri.md) | Applications | Payment URI Scheme (`scruple:`) | Letdown2491 (@Letdown2491) | Standards Track | Draft |
 
 ---
 
